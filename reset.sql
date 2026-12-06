@@ -2,7 +2,7 @@
 -- RESET: DELETES EVERYTHING, then rebuilds the empty schema.
 -- GENERATED from schema.sql by tools/build_reset.py -- do not edit by hand.
 --
--- !! This drops all 37 tables with all their data (users, articles, progress, vocabulary).
+-- !! This drops all 38 tables with all their data (users, articles, progress, vocabulary).
 -- !! Only run it on a database you are happy to wipe (local dev, or an empty scratch project).
 --
 -- After it, load the vocabulary (see README.md > "Rebuild a database"):
@@ -10,6 +10,7 @@
 -- Runs as one script in the Supabase SQL editor or psql (no BEGIN/COMMIT: the editor runs statements separately).
 -- =============================================================
 
+DROP TABLE IF EXISTS mistake_review CASCADE;
 DROP TABLE IF EXISTS reader_known_term CASCADE;
 DROP TABLE IF EXISTS app_switch CASCADE;
 DROP TABLE IF EXISTS article_term CASCADE;
@@ -954,6 +955,22 @@ CREATE TABLE
     term TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (user_id, term)
+  );
+
+-- =========================
+-- 25) mistake_review: the reader's Mistakes page, one row per reader and meaning they opened or deleted
+--     there. The list itself is read from quiz_item (result WRONG); this only remembers what the reader
+--     did on the page. last_shown_at: when they last pressed Show; a right Quick Test answer within 24
+--     hours of it counts as right but doesn't raise the level (they had just seen the answer).
+--     dismissed_at: when they deleted it from the list; a wrong answer after that brings it back.
+-- =========================
+CREATE TABLE
+  IF NOT EXISTS mistake_review (
+    user_id UUID NOT NULL REFERENCES app_user (id) ON DELETE CASCADE,
+    meaning_id BIGINT NOT NULL REFERENCES meaning (id) ON DELETE CASCADE,
+    last_shown_at TIMESTAMPTZ,
+    dismissed_at TIMESTAMPTZ,
+    PRIMARY KEY (user_id, meaning_id)
   );
 
 -- =========================

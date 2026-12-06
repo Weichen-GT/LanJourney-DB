@@ -902,6 +902,22 @@ CREATE TABLE
   );
 
 -- =========================
+-- 25) mistake_review: the reader's Mistakes page, one row per reader and meaning they opened or deleted
+--     there. The list itself is read from quiz_item (result WRONG); this only remembers what the reader
+--     did on the page. last_shown_at: when they last pressed Show; a right Quick Test answer within 24
+--     hours of it counts as right but doesn't raise the level (they had just seen the answer).
+--     dismissed_at: when they deleted it from the list; a wrong answer after that brings it back.
+-- =========================
+CREATE TABLE
+  IF NOT EXISTS mistake_review (
+    user_id UUID NOT NULL REFERENCES app_user (id) ON DELETE CASCADE,
+    meaning_id BIGINT NOT NULL REFERENCES meaning (id) ON DELETE CASCADE,
+    last_shown_at TIMESTAMPTZ,
+    dismissed_at TIMESTAMPTZ,
+    PRIMARY KEY (user_id, meaning_id)
+  );
+
+-- =========================
 -- Row Level Security
 -- =========================
 -- Supabase exposes every table in the public schema through its REST API. Enabling RLS with no
