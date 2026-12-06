@@ -500,7 +500,7 @@ CREATE TABLE
     extended_sentence TEXT,          -- TYPED only: the sentence with more context around it, shown by the "More context" hint; NULL when there is none
     other_fits TEXT,                 -- TYPED only: JSON array of other words the AI said also fit the blank (typed answers matching one count as right, level unchanged); NULL when there are none
     user_answer TEXT,
-    result TEXT CHECK (result IN ('RIGHT', 'ALMOST', 'WRONG')),
+    result TEXT CHECK (result IN ('RIGHT', 'ALMOST', 'WRONG', 'SKIPPED')),  -- SKIPPED: "Too easy" pressed before answering (status set to 8)
     status_before INT,
     status_after INT,
     answered_at TIMESTAMPTZ,
