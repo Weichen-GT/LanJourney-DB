@@ -145,12 +145,14 @@ users
 | `profile_completed` | boolean | no | false |  |
 | `onboarding_quiz` | boolean | no | false |  |
 | `trend_daily_limit` | integer | no | 3 | Trend articles this reader may start per local day; set by hand per reader |
+| `seed_check_share` | integer | no | 30 | % of the onboarding-seeded range, from the rarest end, that Quick Test spot-checks; set by the reader's confidence after the onboarding quiz |
 | `created_at` | timestamp with time zone | no | now() |  |
 | `updated_at` | timestamp with time zone | no | now() |  |
 | `last_login_at` | timestamp with time zone | yes |  |  |
 
 **Constraints**
 
+- `app_user_seed_check_share_check` (check): `CHECK ((seed_check_share = ANY (ARRAY[10, 20, 30])))`
 - `app_user_trend_daily_limit_check` (check): `CHECK ((trend_daily_limit >= 0))`
 - `app_user_email_key` (unique): `UNIQUE (email)`
 - `uq_user_provider_identity` (unique): `UNIQUE (auth_provider, auth_provider_user_id)`

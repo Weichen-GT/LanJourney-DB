@@ -96,6 +96,7 @@ CREATE TABLE
     profile_completed BOOLEAN NOT NULL DEFAULT FALSE,
     onboarding_quiz BOOLEAN NOT NULL DEFAULT FALSE,
     trend_daily_limit INT NOT NULL DEFAULT 3 CHECK (trend_daily_limit >= 0), -- Trend articles this reader may start per local day; set by hand per reader
+    seed_check_share INT NOT NULL DEFAULT 30 CHECK (seed_check_share IN (10, 20, 30)), -- % of the onboarding-seeded range, from the rarest end, that Quick Test spot-checks; set by the reader's confidence after the onboarding quiz
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     last_login_at TIMESTAMPTZ,
