@@ -148,12 +148,14 @@ users
 | `profile_completed` | boolean | no | false |  |
 | `onboarding_quiz` | boolean | no | false |  |
 | `trend_daily_limit` | integer | no | 3 | Trend articles this reader may start per local day; set by hand per reader |
+| `seed_check_share` | integer | no | 30 | % of the onboarding-seeded range, from the rarest end, that Quick Test spot-checks; set by the reader's confidence after the onboarding quiz |
 | `created_at` | timestamp with time zone | no | now() |  |
 | `updated_at` | timestamp with time zone | no | now() |  |
 | `last_login_at` | timestamp with time zone | yes |  |  |
 
 **Constraints**
 
+- `app_user_seed_check_share_check` (check): `CHECK ((seed_check_share = ANY (ARRAY[10, 20, 30])))`
 - `app_user_trend_daily_limit_check` (check): `CHECK ((trend_daily_limit >= 0))`
 - `app_user_email_key` (unique): `UNIQUE (email)`
 - `uq_user_provider_identity` (unique): `UNIQUE (auth_provider, auth_provider_user_id)`
@@ -554,7 +556,7 @@ one Quick Test question
 | `extended_sentence` | text | yes |  | TYPED only: the sentence with more context around it, shown by the "More context" hint; NULL when there is none |
 | `other_fits` | text | yes |  | TYPED only: JSON array of other words the AI said also fit the blank (typed answers matching one count as right, level unchanged); NULL when there are none |
 | `user_answer` | text | yes |  |  |
-| `result` | text | yes |  |  |
+| `result` | text | yes |  | SKIPPED: "Too easy" pressed before answering (status set to 8) |
 | `status_before` | integer | yes |  |  |
 | `status_after` | integer | yes |  |  |
 | `answered_at` | timestamp with time zone | yes |  |  |
@@ -562,7 +564,7 @@ one Quick Test question
 
 **Constraints**
 
-- `quiz_item_result_check` (check): `CHECK ((result = ANY (ARRAY['RIGHT'::text, 'ALMOST'::text, 'WRONG'::text])))`
+- `quiz_item_result_check` (check): `CHECK ((result = ANY (ARRAY['RIGHT'::text, 'ALMOST'::text, 'WRONG'::text, 'SKIPPED'::text])))`
 - `quiz_item_type_check` (check): `CHECK ((type = ANY (ARRAY['TILES'::text, 'TYPED'::text, 'WHICH_MEANING'::text])))`
 
 **Indexes**

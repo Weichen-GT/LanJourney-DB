@@ -97,6 +97,7 @@ CREATE TABLE
     profile_completed BOOLEAN NOT NULL DEFAULT FALSE,
     onboarding_quiz BOOLEAN NOT NULL DEFAULT FALSE,
     trend_daily_limit INT NOT NULL DEFAULT 3 CHECK (trend_daily_limit >= 0), -- Trend articles this reader may start per local day; set by hand per reader
+    seed_check_share INT NOT NULL DEFAULT 30 CHECK (seed_check_share IN (10, 20, 30)), -- % of the onboarding-seeded range, from the rarest end, that Quick Test spot-checks; set by the reader's confidence after the onboarding quiz
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     last_login_at TIMESTAMPTZ,
@@ -501,7 +502,7 @@ CREATE TABLE
     extended_sentence TEXT,          -- TYPED only: the sentence with more context around it, shown by the "More context" hint; NULL when there is none
     other_fits TEXT,                 -- TYPED only: JSON array of other words the AI said also fit the blank (typed answers matching one count as right, level unchanged); NULL when there are none
     user_answer TEXT,
-    result TEXT CHECK (result IN ('RIGHT', 'ALMOST', 'WRONG')),
+    result TEXT CHECK (result IN ('RIGHT', 'ALMOST', 'WRONG', 'SKIPPED')),  -- SKIPPED: "Too easy" pressed before answering (status set to 8)
     status_before INT,
     status_after INT,
     answered_at TIMESTAMPTZ,
