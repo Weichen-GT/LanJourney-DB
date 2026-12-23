@@ -34,6 +34,8 @@ $$;
 \ir seed/04_frequency_rank.sql
 \echo == seed 05: meaning fixes
 \ir seed/05_meaning_fixes.sql
+\echo == seed 06: same-meaning links
+\ir seed/06_same_meaning_links.sql
 
 \echo == done: words, meanings, meanings with a WordNet id (expect 11067, 21792, 20967)
 SELECT (SELECT count(*) FROM vocabulary) AS words,
