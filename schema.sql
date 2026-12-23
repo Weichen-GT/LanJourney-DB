@@ -164,6 +164,10 @@ CREATE TABLE
     second_example TEXT,            -- another example sentence, different from example_sentence
     phrases JSONB,                  -- common phrases with this meaning, e.g. ["defense mechanism"]; [] when none
     extras_filled_at TIMESTAMPTZ,   -- when the AI wrote the extras; NULL = not asked yet
+    -- Near-duplicate meanings of one word: a reader who has one meaning of a group counts as having all of it.
+    same_as_id BIGINT               -- the group's main meaning (never itself a linked one); NULL = main meaning or not in a group
+      CONSTRAINT fk_meaning_same_as REFERENCES meaning (id) ON DELETE SET NULL
+      CONSTRAINT chk_meaning_same_as_other CHECK (same_as_id <> id),
     CONSTRAINT uq_meaning_vocab_sense UNIQUE (vocab_id, sense_key),
     CONSTRAINT chk_sense_key_format CHECK (sense_key ~ '^[a-z0-9_]+$'),
     CONSTRAINT chk_wordnet_sense_id_format CHECK (wordnet_sense_id IS NULL OR wordnet_sense_id ~ '^[nvasr]#[0-9]+$')

@@ -15,8 +15,10 @@ Everything about the LanJourney PostgreSQL database (Supabase in prod, Docker lo
 
 ## Pending on prod
 
-Nothing (as of 2026-11-18; the last two -- `2026-11-18_meaning_card_extras.sql` (verify `t`, 4 of 4) and the data fix
-`2026-11-18_retire_old_quiz_pool.sql` (every verify row `true`) -- ran on prod and are archived).
+- `2026-12-22_same_meaning_links.sql`: adds `meaning.same_as_id` and links near-duplicate meanings (round 1). Run it
+  before deploying the backend that reads the column; the verify row must be `t`, 4 of 4. After it has run, fold the
+  links into a seed file too, so `build.sql` gives the same vocabulary as prod.
+
 When you add a file to `migrations/`, list it here until it has run.
 
 ## Seed files (`seed/`)

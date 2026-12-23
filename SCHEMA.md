@@ -82,6 +82,7 @@ erDiagram
     reader_interest ||--o{ generated_article : "interest_id"
     email_send ||--o{ generated_article : "send_id"
     app_user ||--o{ generated_article : "user_id"
+    meaning ||--o{ meaning : "same_as_id"
     vocabulary ||--o{ meaning : "vocab_id"
     article ||--o{ meaning_review : "article_id"
     meaning ||--o{ meaning_review : "meaning_id"
@@ -277,9 +278,11 @@ meanings (one vocabulary word can have multiple senses)
 | `second_example` | text | yes |  | another example sentence, different from example_sentence |
 | `phrases` | jsonb | yes |  | common phrases with this meaning, e.g. ["defense mechanism"]; [] when none |
 | `extras_filled_at` | timestamp with time zone | yes |  | when the AI wrote the extras; NULL = not asked yet |
+| `same_as_id` | bigint | yes |  | FK -> `meaning` (on delete set null); the group's main meaning (never itself a linked one); NULL = main meaning or not in a group |
 
 **Constraints**
 
+- `chk_meaning_same_as_other` (check): `CHECK ((same_as_id <> id))`
 - `chk_sense_key_format` (check): `CHECK ((sense_key ~ '^[a-z0-9_]+$'::text))`
 - `chk_wordnet_sense_id_format` (check): `CHECK (((wordnet_sense_id IS NULL) OR (wordnet_sense_id ~ '^[nvasr]#[0-9]+$'::text)))`
 - `meaning_rank_check` (check): `CHECK ((rank > 0))`
