@@ -15,10 +15,7 @@ Everything about the LanJourney PostgreSQL database (Supabase in prod, Docker lo
 
 ## Pending on prod
 
-- `2026-12-25_trend_categories.sql`: lets `trend_story` hold the Finance and Entertainment categories. Run it before
-  deploying the backend branch `trend-entertainment`.
-
-(The last one, `2026-12-22_same_meaning_links.sql` (verify `t`, 4 of 4), ran on prod and is
+Nothing (as of 2026-12-25; the last one, `2026-12-25_trend_categories.sql`, was run on prod by the owner and is
 archived).
 When you add a file to `migrations/`, list it here until it has run.
 
