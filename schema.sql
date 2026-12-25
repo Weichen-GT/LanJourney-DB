@@ -557,7 +557,7 @@ CREATE TABLE
                                              'REWRITE_SELECT', 'SCENARIO_BANK', 'REWRITE', 'WORD_EXPLAIN',
                                              'QUIZ_BUILD', 'PROFANITY_CHECK', 'CONVERSATION_REPLY',
                                              'CONVERSATION_GRADE', 'CONVERSATION_SCENARIO', 'CONVERSATION_SAMPLE',
-                                             'OTHER')),
+                                             'COFFEE_CHAT_PLAN', 'COFFEE_CHAT_ROUND', 'COFFEE_CHAT_CHECK', 'OTHER')),
     attempt INT NOT NULL DEFAULT 1,  -- the try within one request (1 = first)
     model TEXT NOT NULL,
     prompt_version TEXT,             -- e.g. gen-v2
@@ -921,6 +921,55 @@ CREATE TABLE
     dismissed_at TIMESTAMPTZ,
     PRIMARY KEY (user_id, meaning_id)
   );
+
+-- =========================
+-- 26) coffee_chat: one Coffee Chat, small talk between two AI teammates (Mia and Leo) and the reader about
+--     an article the reader finished. Never graded and never changes a word's status. topic: the article's
+--     title; plan: what the chat builds on (JSON; NULL after 30 days); joined_round: the round after which
+--     the reader first wrote (NULL: never), the main measure of whether the invitations work.
+--     coffee_chat_word: the few Learning meanings of that article the teammates may use.
+--     coffee_chat_message: every message, in order. A round is what the teammates say in one go; move is
+--     what the code told them to do in it. text and quick_replies are NULL after 30 days.
+-- =========================
+CREATE TABLE
+  IF NOT EXISTS coffee_chat (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES app_user (id) ON DELETE CASCADE,
+    article_id UUID REFERENCES article (id) ON DELETE SET NULL,
+    status TEXT NOT NULL DEFAULT 'IN_PROGRESS' CHECK (status IN ('IN_PROGRESS', 'COMPLETED')),
+    topic TEXT,
+    plan TEXT,
+    joined_round SMALLINT,
+    started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_active_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    completed_at TIMESTAMPTZ
+  );
+
+CREATE INDEX IF NOT EXISTS idx_coffee_chat_user_started ON coffee_chat (user_id, started_at DESC);
+
+CREATE TABLE
+  IF NOT EXISTS coffee_chat_word (
+    chat_id UUID NOT NULL REFERENCES coffee_chat (id) ON DELETE CASCADE,
+    meaning_id BIGINT NOT NULL REFERENCES meaning (id) ON DELETE CASCADE,
+    PRIMARY KEY (chat_id, meaning_id)
+  );
+
+CREATE TABLE
+  IF NOT EXISTS coffee_chat_message (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    chat_id UUID NOT NULL REFERENCES coffee_chat (id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    round INTEGER NOT NULL,
+    speaker TEXT NOT NULL CHECK (speaker IN ('MIA', 'LEO', 'USER')),
+    move TEXT,
+    text TEXT,
+    quick_replies TEXT,
+    flag TEXT CHECK (flag IN ('OFF_TOPIC', 'INJECTION', 'MODERATION', 'SELF_HARM')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (chat_id, position)
+  );
+
+CREATE INDEX IF NOT EXISTS idx_coffee_chat_message_created ON coffee_chat_message (created_at);
 
 -- =========================
 -- Row Level Security

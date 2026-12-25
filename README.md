@@ -15,8 +15,10 @@ Everything about the LanJourney PostgreSQL database (Supabase in prod, Docker lo
 
 ## Pending on prod
 
-Nothing (as of 2026-12-22; the last one, `2026-12-22_same_meaning_links.sql` (verify `t`, 4 of 4), ran on prod and is
-archived).
+- `2026-12-25_coffee_chat.sql`: three new tables for Coffee Chat and three
+  more AI call log purposes (verify `t`, 6 of 6). Run it before
+  deploying the backend that has Coffee Chat.
+
 When you add a file to `migrations/`, list it here until it has run.
 
 ## Seed files (`seed/`)
