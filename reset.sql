@@ -857,7 +857,7 @@ CREATE TABLE
   IF NOT EXISTS trend_story (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     story_date DATE NOT NULL,                        -- the UTC day the story was listed for
-    category TEXT NOT NULL CHECK (category IN ('WORLD', 'POLITICS', 'BUSINESS', 'TECH', 'SCIENCE_HEALTH')), -- POLITICS is built only while the trend.politics switch (app_switch) is on
+    category TEXT NOT NULL CHECK (category IN ('WORLD', 'POLITICS', 'BUSINESS', 'FINANCE', 'TECH', 'SCIENCE_HEALTH', 'ENTERTAINMENT')), -- POLITICS is built only while the trend.politics switch (app_switch) is on
     rank SMALLINT NOT NULL CHECK (rank BETWEEN 1 AND 5),
     title TEXT NOT NULL,
     teaser TEXT,                                     -- one line shown on the page
