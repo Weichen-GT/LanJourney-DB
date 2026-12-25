@@ -956,7 +956,7 @@ article_request: one press of the Discover button on the For You page. The page 
 
 **Constraints**
 
-- `trend_story_category_check` (check): `CHECK ((category = ANY (ARRAY['WORLD'::text, 'POLITICS'::text, 'BUSINESS'::text, 'TECH'::text, 'SCIENCE_HEALTH'::text])))`
+- `trend_story_category_check` (check): `CHECK ((category = ANY (ARRAY['WORLD'::text, 'POLITICS'::text, 'BUSINESS'::text, 'FINANCE'::text, 'TECH'::text, 'SCIENCE_HEALTH'::text, 'ENTERTAINMENT'::text])))`
 - `trend_story_lane_check` (check): `CHECK ((lane = ANY (ARRAY['NEWS'::text, 'KNOWLEDGE'::text])))`
 - `trend_story_rank_check` (check): `CHECK (((rank >= 1) AND (rank <= 5)))`
 - `trend_story_status_check` (check): `CHECK ((status = ANY (ARRAY['LISTED'::text, 'RETIRED'::text])))`
