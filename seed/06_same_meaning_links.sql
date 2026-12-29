@@ -1,5 +1,5 @@
--- Near-same meanings of one word, linked by meaning.same_as_id (419 groups, 439 links).
--- From archive/migrations/2026-12-22_same_meaning_links.sql. Load after seed 05.
+-- Near-same meanings of one word, linked by meaning.same_as_id (431 groups, 455 links).
+-- From archive/migrations/2026-12-22_same_meaning_links.sql and 2026-12-28_same_meaning_links_round_2.sql. Load after seed 05.
 
 WITH same_group (term, sense_ids) AS (
   VALUES
@@ -421,7 +421,19 @@ WITH same_group (term, sense_ids) AS (
     ('fame', 'n#14460852 n#14462364'),
     ('flood', 'v#1527311 v#217578'),
     ('instant', 'n#15269461 n#15271921'),
-    ('intention', 'n#164054 n#5991037')
+    ('intention', 'n#164054 n#5991037'),
+    ('gone', 'a#739426 a#96726'),
+    ('truth', 'n#5827597 n#13979774 n#6736815'),
+    ('growth', 'n#13510240 n#13511546'),
+    ('active', 'a#38863 a#1519363'),
+    ('opened', 'a#1658803 a#2094323'),
+    ('powerful', 'a#1831389 a#1836317'),
+    ('produce', 'v#1756303 v#1624592'),
+    ('drama', 'n#7021061 n#6387777'),
+    ('improved', 'a#1291519 a#232695'),
+    ('empire', 'n#8575019 n#8069165 n#8422680'),
+    ('improvement', 'n#7371988 n#249844 n#14445583'),
+    ('hip', 'n#5563958 n#5604406 n#5603759')
 ), member AS (
   SELECT m.id,
          FIRST_VALUE(m.id) OVER (PARTITION BY g.term, g.sense_ids ORDER BY m.rank, m.id) AS main_id

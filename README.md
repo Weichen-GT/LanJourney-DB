@@ -15,7 +15,7 @@ Everything about the LanJourney PostgreSQL database (Supabase in prod, Docker lo
 
 ## Pending on prod
 
-Nothing (as of 2026-12-25; the last one, `2026-12-25_coffee_chat.sql`, was run on prod by the owner and is
+Nothing (as of 2026-12-28; the last one, `2026-12-28_same_meaning_links_round_2.sql`, was run on prod by the owner and is
 archived).
 
 When you add a file to `migrations/`, list it here until it has run.
@@ -29,7 +29,7 @@ When you add a file to `migrations/`, list it here until it has run.
 | `03_vocabulary_expansion.sql` | 1,083 more common words (go, limit, injury, ...) and 2,060 meanings; fills the empty columns of a word that already exists as a stub row, skips colliding meanings |
 | `04_frequency_rank.sql` | Sets `frequency_rank` for all ~11k words (must run after `03`) |
 | `05_meaning_fixes.sql` | The two vocabulary fixes prod got by hand: deletes 249 junk meanings and attaches 210 WordNet ids (was `updates/2026-10-23_idless_cleanup.sql`), then orders each word's meanings by use (was `updates/2026-10-31_sense_order_by_use.sql`). Must run after `04` |
-| `06_same_meaning_links.sql` | Links 439 meanings that say nearly the same thing as another meaning of the word (`meaning.same_as_id`). Must run last |
+| `06_same_meaning_links.sql` | Links 455 meanings that say nearly the same thing as another meaning of the word (`meaning.same_as_id`). Must run last |
 
 Result: 11,067 ranked words, 21,792 meanings, 20,967 with a WordNet id -- the same as prod (checked
 2026-11-18: building with `build.sql` and with the old step-by-step path gives identical words and meanings).
