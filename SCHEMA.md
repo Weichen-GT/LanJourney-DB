@@ -43,7 +43,7 @@
 | [`trend_article`](#trend_article) | the shared pool. One master article per story, written the first time any reader clicks the story and reused for every later reader, whose copy is a rewrite of it to their own words. |
 | [`article_request`](#article_request) |  |
 | [`article_new_word`](#article_new_word) | the words a reader pasted that are outside the ranked word list (no frequency_rank), one row per article and word, with what the rewrite did with it. Lets the weekly review count them and see which ones come up again and again. |
-| [`article_term`](#article_term) | the names, titles, hard words and short forms in a saved article, with a short plain note ("L3Harris": "US defence and technology company"). The text underlines them and shows the note on tap. Names and short forms are never taught; an unknown word inside a title or term is taught like any other word. Written for Trend articles (the brief knows them). |
+| [`article_term`](#article_term) | the names, titles, hard words, short forms and phrases in a saved article, with a short plain note ("L3Harris": "US defence and technology company"). The text underlines them and shows the note on tap. Names and short forms are never taught; an unknown word inside a title or term is taught like any other word. Written for Trend articles (the brief knows them), except PHRASE ("on the fence"), found in the final text of every rewritten article. |
 | [`app_switch`](#app_switch) | on/off switches that hold for every reader, changed from the app itself (not from the hosting settings). A missing row means off. trend.politics: the Trend build lists political news under its own Politics category, and the page shows it. |
 | [`reader_known_term`](#reader_known_term) | the short forms ("CEO") a reader marked "Got it"; later articles show them as plain text, still with the note on tap. term is lower case without a plural "s". |
 | [`mistake_review`](#mistake_review) | the reader's Mistakes page, one row per reader and meaning they opened or deleted there. The list itself is read from quiz_item (result WRONG); this only remembers what the reader did on the page. last_shown_at: when they last pressed Show; a right Quick Test answer within 24 hours of it counts as right but doesn't raise the level (they had just seen the answer). dismissed_at: when they deleted it from the list; a wrong answer after that brings it back. |
@@ -706,7 +706,7 @@ one row per AI call the app makes (D9, then every call since the AI cost log), w
 
 **Constraints**
 
-- `ai_call_log_purpose_check` (check): `CHECK ((purpose = ANY (ARRAY['GENERATE'::text, 'REGENERATE'::text, 'SENSE_CONFIRM'::text, 'SENTENCE_REPAIR'::text, 'JUDGE'::text, 'SAFETY'::text, 'INTEREST_LABEL'::text, 'SUBAREA_PROPOSAL'::text, 'PROFILE_EXTRACTION'::text, 'REWRITE_SELECT'::text, 'SCENARIO_BANK'::text, 'REWRITE'::text, 'WORD_EXPLAIN'::text, 'QUIZ_BUILD'::text, 'PROFANITY_CHECK'::text, 'CONVERSATION_REPLY'::text, 'CONVERSATION_GRADE'::text, 'CONVERSATION_SCENARIO'::text, 'CONVERSATION_SAMPLE'::text, 'COFFEE_CHAT_PLAN'::text, 'COFFEE_CHAT_ROUND'::text, 'COFFEE_CHAT_CHECK'::text, 'OTHER'::text])))`
+- `ai_call_log_purpose_check` (check): `CHECK ((purpose = ANY (ARRAY['GENERATE'::text, 'REGENERATE'::text, 'SENSE_CONFIRM'::text, 'SENTENCE_REPAIR'::text, 'JUDGE'::text, 'SAFETY'::text, 'INTEREST_LABEL'::text, 'SUBAREA_PROPOSAL'::text, 'PROFILE_EXTRACTION'::text, 'REWRITE_SELECT'::text, 'SCENARIO_BANK'::text, 'REWRITE'::text, 'WORD_EXPLAIN'::text, 'QUIZ_BUILD'::text, 'PROFANITY_CHECK'::text, 'CONVERSATION_REPLY'::text, 'CONVERSATION_GRADE'::text, 'CONVERSATION_SCENARIO'::text, 'CONVERSATION_SAMPLE'::text, 'COFFEE_CHAT_PLAN'::text, 'COFFEE_CHAT_ROUND'::text, 'COFFEE_CHAT_CHECK'::text, 'PHRASE_NOTES'::text, 'OTHER'::text])))`
 - `ai_call_log_status_check` (check): `CHECK ((status = ANY (ARRAY['OK'::text, 'ERROR'::text, 'RETRY'::text, 'SCHEMA_FAIL'::text])))`
 
 **Indexes**
@@ -1043,7 +1043,7 @@ the words a reader pasted that are outside the ranked word list (no frequency_ra
 
 ## article_term
 
-the names, titles, hard words and short forms in a saved article, with a short plain note ("L3Harris": "US defence and technology company"). The text underlines them and shows the note on tap. Names and short forms are never taught; an unknown word inside a title or term is taught like any other word. Written for Trend articles (the brief knows them).
+the names, titles, hard words, short forms and phrases in a saved article, with a short plain note ("L3Harris": "US defence and technology company"). The text underlines them and shows the note on tap. Names and short forms are never taught; an unknown word inside a title or term is taught like any other word. Written for Trend articles (the brief knows them), except PHRASE ("on the fence"), found in the final text of every rewritten article.
 
 | Column | Type | Null | Default | Notes |
 |---|---|---|---|---|
@@ -1056,7 +1056,7 @@ the names, titles, hard words and short forms in a saved article, with a short p
 
 **Constraints**
 
-- `article_term_kind_check` (check): `CHECK ((kind = ANY (ARRAY['NAME'::text, 'TITLE'::text, 'TERM'::text, 'SHORT_FORM'::text])))`
+- `article_term_kind_check` (check): `CHECK ((kind = ANY (ARRAY['NAME'::text, 'TITLE'::text, 'TERM'::text, 'SHORT_FORM'::text, 'PHRASE'::text])))`
 
 **Indexes**
 

@@ -15,8 +15,7 @@ Everything about the LanJourney PostgreSQL database (Supabase in prod, Docker lo
 
 ## Pending on prod
 
-Nothing (as of 2026-12-28; the last one, `2026-12-28_same_meaning_links_round_2.sql`, was run on prod by the owner and is
-archived).
+Nothing (as of 2026-12-29; the last one, `2026-12-29_phrase_notes.sql`, was run on prod by the owner and is archived).
 
 When you add a file to `migrations/`, list it here until it has run.
 

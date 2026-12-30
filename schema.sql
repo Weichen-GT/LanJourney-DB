@@ -557,7 +557,8 @@ CREATE TABLE
                                              'REWRITE_SELECT', 'SCENARIO_BANK', 'REWRITE', 'WORD_EXPLAIN',
                                              'QUIZ_BUILD', 'PROFANITY_CHECK', 'CONVERSATION_REPLY',
                                              'CONVERSATION_GRADE', 'CONVERSATION_SCENARIO', 'CONVERSATION_SAMPLE',
-                                             'COFFEE_CHAT_PLAN', 'COFFEE_CHAT_ROUND', 'COFFEE_CHAT_CHECK', 'OTHER')),
+                                             'COFFEE_CHAT_PLAN', 'COFFEE_CHAT_ROUND', 'COFFEE_CHAT_CHECK', 'PHRASE_NOTES',
+                                             'OTHER')),
     attempt INT NOT NULL DEFAULT 1,  -- the try within one request (1 = first)
     model TEXT NOT NULL,
     prompt_version TEXT,             -- e.g. gen-v2
@@ -864,17 +865,18 @@ CREATE INDEX IF NOT EXISTS idx_article_new_word_vocab ON article_new_word (vocab
 CREATE INDEX IF NOT EXISTS idx_article_new_word_user ON article_new_word (user_id, created_at DESC);
 
 -- =========================
--- 22) article_term: the names, titles, hard words and short forms in a saved article, with a short
+-- 22) article_term: the names, titles, hard words, short forms and phrases in a saved article, with a short
 --     plain note ("L3Harris": "US defence and technology company"). The text underlines them and
 --     shows the note on tap. Names and short forms are never taught; an unknown word inside a title
---     or term is taught like any other word. Written for Trend articles (the brief knows them).
+--     or term is taught like any other word. Written for Trend articles (the brief knows them), except
+--     PHRASE ("on the fence"), found in the final text of every rewritten article.
 -- =========================
 CREATE TABLE
   IF NOT EXISTS article_term (
     id BIGSERIAL PRIMARY KEY,
     article_id UUID NOT NULL REFERENCES article (id) ON DELETE CASCADE,
     term TEXT NOT NULL,                       -- as written in the article
-    kind TEXT NOT NULL CHECK (kind IN ('NAME', 'TITLE', 'TERM', 'SHORT_FORM')),
+    kind TEXT NOT NULL CHECK (kind IN ('NAME', 'TITLE', 'TERM', 'SHORT_FORM', 'PHRASE')),
     note TEXT,                                -- a few plain words; may be empty
     position INT NOT NULL DEFAULT 0           -- order of first appearance
   );
